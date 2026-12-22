@@ -10,6 +10,10 @@ def _hash_password(password, salt):
     ).hex()
 
 def register(username, password):
+    if not isinstance(username, str):
+        raise ValueError("Username cannot be empty.")
+    if not isinstance(password, str):
+        raise ValueError("Password must contain at least 8 characters.")
     username = username.strip()
     if not username:
         raise ValueError("Username cannot be empty.")
@@ -30,6 +34,8 @@ def register(username, password):
     save_data(data)
 
 def login(username, password):
+    if not isinstance(username, str) or not isinstance(password, str):
+        return False
     user = load_data()["users"].get(username)
     if not user:
         return False

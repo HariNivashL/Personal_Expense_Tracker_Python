@@ -23,8 +23,10 @@ def expense_menu(username):
                 note = input("Note: ").strip()
                 add_expense(username, amount, category, note)
                 print("Expense added successfully.")
-            except ValueError:
-                print("Please enter a valid amount.")
+            except ValueError as error:
+                print(error)
+            except OSError as error:
+                print(f"Could not save expense: {error}")
         elif choice == "2":
             expenses = view_expenses(username)
             if not expenses:
@@ -43,8 +45,10 @@ def expense_menu(username):
                 amount = float(input("Monthly budget: "))
                 set_budget(username, amount)
                 print("Budget saved.")
-            except ValueError:
-                print("Please enter a valid amount.")
+            except ValueError as error:
+                print(error)
+            except OSError as error:
+                print(f"Could not save budget: {error}")
         elif choice == "5":
             month = input("Month (YYYY-MM, blank for current month): ").strip() or None
             summary = monthly_summary(username, month)
